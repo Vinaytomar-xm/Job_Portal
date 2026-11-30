@@ -77,6 +77,19 @@ export default function ApplyModal({ job, onClose, onSuccess }) {
             </p>
           </div>
 
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, padding: '12px 14px', background: 'rgba(255,255,255,0.03)', borderRadius: 8, border: '1px solid var(--border)' }}>
+            <input
+              type="checkbox"
+              id="consent"
+              required
+              style={{ marginTop: 3, cursor: 'pointer', accentColor: 'var(--primary)' }}
+            />
+            <label htmlFor="consent" style={{ fontSize: 13, color: 'var(--text-2)', lineHeight: 1.6, cursor: 'pointer' }}>
+              I consent to JobBoard sharing my name, email, cover letter, and resume with the employer for this application.
+              I have read the <a href="/privacy-policy" target="_blank" style={{ color: 'var(--primary)' }}>Privacy Policy</a>.
+            </label>
+          </div>
+
           <div style={{ display: 'flex', gap: 12, marginTop: 4 }}>
             <button type="button" onClick={onClose} className="btn btn-outline" style={{ flex: 1 }}>Cancel</button>
             <button type="submit" disabled={loading} className="btn btn-primary" style={{ flex: 2 }}>
