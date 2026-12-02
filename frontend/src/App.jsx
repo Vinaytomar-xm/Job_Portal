@@ -7,16 +7,18 @@ import ProtectedRoute from './components/ProtectedRoute';
 import CookieBanner from './components/CookieBanner';
 
 // Pages
-import Home             from './pages/Home';
-import Jobs             from './pages/Jobs';
-import JobDetail        from './pages/JobDetail';
-import Login            from './pages/Login';
-import Register         from './pages/Register';
-import CompanyRegister  from './pages/CompanyRegister';
-import UserDashboard    from './pages/UserDashboard';
+import Home from './pages/Home';
+import Jobs from './pages/Jobs';
+import JobDetail from './pages/JobDetail';
+import Login from './pages/Login';
+import Register from './pages/Register';
+import CompanyRegister from './pages/CompanyRegister';
+import UserDashboard from './pages/UserDashboard';
 import CompanyDashboard from './pages/CompanyDashboard';
-import PostJob          from './pages/PostJob';
-import PrivacyPolicy    from './pages/PrivacyPolicy';
+import PostJob from './pages/PostJob';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
+import ForgotPassword from './pages/ForgotPassword';
 
 function NotFound() {
   return (
@@ -30,7 +32,7 @@ function NotFound() {
 
 export default function App() {
   return (
-    <Router>
+    <Router future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
       <AuthProvider>
         <ToastProvider>
           <div className="page-wrapper">
@@ -38,16 +40,15 @@ export default function App() {
             <Navbar />
             <main className="page-content" style={{ padding: 0 }}>
               <Routes>
-                {/* ── Public — koi bhi dekh sakta hai, login ki zaroorat nahi ── */}
-                <Route path="/"                    element={<Home />} />
-                <Route path="/jobs"                element={<Jobs />} />
-                <Route path="/jobs/:id"            element={<JobDetail />} />
-                <Route path="/login"               element={<Login />} />
-                <Route path="/register"            element={<Register />} />
-                <Route path="/company/register"    element={<CompanyRegister />} />
-                <Route path="/privacy-policy"      element={<PrivacyPolicy />} />
+                <Route path="/" element={<Home />} />
+                <Route path="/jobs" element={<Jobs />} />
+                <Route path="/jobs/:id" element={<JobDetail />} />
+                <Route path="/login" element={<Login />} />
+                <Route path="/register" element={<Register />} />
+                <Route path="/company/register" element={<CompanyRegister />} />
+                <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                <Route path="/terms" element={<TermsOfService />} />
 
-                {/* ── Protected — sirf logged-in users ── */}
                 <Route path="/dashboard" element={
                   <ProtectedRoute roles={['user']}>
                     <UserDashboard />
@@ -64,6 +65,7 @@ export default function App() {
                   </ProtectedRoute>
                 } />
 
+                <Route path="/forgot-password" element={<ForgotPassword/>} />
                 <Route path="*" element={<NotFound />} />
               </Routes>
             </main>
